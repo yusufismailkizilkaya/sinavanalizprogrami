@@ -1490,7 +1490,7 @@
         <div class="brand-icon" id="brandIcon" style="cursor:pointer;user-select:none;-webkit-user-select:none;" aria-hidden="true"><span id="brandFallback" class="brand-fallback">❄︎</span><video id="brandVideo" src="https://raw.githubusercontent.com/yusufismailkizilkaya/ses786/refs/heads/main/Kesikkalkis.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video></div>
         <div style="min-width:0;">
           <h1 class="brand-title">Kalecik Anadolu Lisesi<span class="bt-app"> · Sınav Analiz Programı</span></h1>
-          <div class="brand-sub" id="headerSubtitle">testBee Optik Okuyucu Analizi • Çoklu dosya destekli</div>
+          <div class="brand-sub" id="headerSubtitle">Test Optik Okuyucu Analizi • Çoklu dosya destekli</div>
         </div>
         <img class="brand-bismillah" id="brandBismillah" alt="" src="https://raw.githubusercontent.com/yusufismailkizilkaya/ses786/refs/heads/main/startwithbismillah.jpg">
       </div>
@@ -1530,7 +1530,7 @@
       <div class="school-ribbon">❄︎ Kalecik Anadolu Lisesi ❄︎</div>
       <p class="school-tagline">Ganbatte! Her soru bir adım</p>
       <div class="empty-icon">📊</div>
-      <h2>testBee Sınav Dosyalarını Yükleyin</h2>
+      <h2>Test Sınav Dosyalarını Yükleyin</h2>
       <p>
         Tek seferde bir veya birden fazla <strong>.xls / .xlsx</strong> dosyasını (ör. <code>9-A.xls</code>, <code>9-B.xls</code>) seçin veya bu alana sürükleyip bırakın. Çoklu dosya yüklendiğinde <strong>Tüm Sınıflar / Genel Toplam</strong> sekmesi otomatik oluşturulur.
       </p>
@@ -2571,8 +2571,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         return { list, missing };
       }
 
-      // ---------- Excel Parsing (testBee .xls / .xlsx) ----------
-      function parsetestBeeWorkbook(arrayBuffer, fileName) {
+      // ---------- Excel Parsing (Test .xls / .xlsx) ----------
+      function parseTestWorkbook(arrayBuffer, fileName) {
         if (typeof XLSX === 'undefined') {
           throw new Error('Excel okuma kütüphanesi yüklenemedi.');
         }
@@ -3257,7 +3257,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function updateHeader() {
         const sub = document.getElementById('headerSubtitle');
         if (!state.analytics) {
-          sub.textContent = `testBee Optik Okuyucu Analizi • ${formatPenaltyLabel(state.config)}`;
+          sub.textContent = `Test Optik Okuyucu Analizi • ${formatPenaltyLabel(state.config)}`;
         } else {
           const ds = state.analytics.dataset;
           const scopeLabel = ds.isCombined ? `Tüm Sınıflar (${ds.sourceCount} dosya)` : ds.displayName;
@@ -4947,7 +4947,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
                     <input type="radio" name="penaltyMode" value="0.25" ${d.penaltyMode === '0.25' ? 'checked' : ''} />
                     <div>
                       <div class="fw-700">4 Yanlış 1 Doğruyu Götürür (0.25)</div>
-                      <div class="text-muted" style="font-size:12px;">Varsayılan testBee ve YKS/AYT/TYT kuralı</div>
+                      <div class="text-muted" style="font-size:12px;">Varsayılan Test ve YKS/AYT/TYT kuralı</div>
                     </div>
                   </label>
 
@@ -6016,7 +6016,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
         for (const file of files) {
           try {
             const buf = await readFileAsBuffer(file);
-            const parsed = parsetestBeeWorkbook(buf, file.name);
+            const parsed = parseTestWorkbook(buf, file.name);
             const existingIdx = state.loadedFiles.findIndex(f => f.fileName.toLowerCase() === file.name.toLowerCase());
             if (existingIdx !== -1) {
               state.loadedFiles[existingIdx] = parsed;
@@ -6713,7 +6713,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       function featuresHtml() {
         const sec = (t, items) => `<div style="border:1px solid #cfe3f6;border-radius:14px;padding:12px 14px;background:#f3f9ff;"><div style="font-weight:800;color:#1d4f96;margin-bottom:6px;">${t}</div><ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;">${items.map(i => `<li>${i}</li>`).join('')}</ul></div>`;
         return [
-          sec('📥 Veri ve Puanlama', ['testBee Excel (.xls/.xlsx/.csv/.ods) okuma, çoklu sınıf yükleme ve <strong>Tüm Sınıflar</strong> birleşik görünümü', 'Cevap anahtarı, işaretli şık ve Marks okuma; boş ve çift işaret ayrımı', 'Yanlış cezası şablonları (LGS 1/3, TYT/80 soru 1/4 vb.), özel şablon', 'İptal edilen sorular: hesaptan çıkar ya da herkese doğru say', 'Kazanım listesini yapıştırarak toplu girme (yalnızca Ayarlar)']),
+          sec('📥 Veri ve Puanlama', ['Test Excel (.xls/.xlsx/.csv/.ods) okuma, çoklu sınıf yükleme ve <strong>Tüm Sınıflar</strong> birleşik görünümü', 'Cevap anahtarı, işaretli şık ve Marks okuma; boş ve çift işaret ayrımı', 'Yanlış cezası şablonları (LGS 1/3, TYT/80 soru 1/4 vb.), özel şablon', 'İptal edilen sorular: hesaptan çıkar ya da herkese doğru say', 'Kazanım listesini yapıştırarak toplu girme (yalnızca Ayarlar)']),
           sec('📊 Genel Analiz', ['KPI kartları, ders başarı grafiği, kritik konu ve anahtar kontrolü uyarıları', '🏆 Genel sıralama (en yüksek netten düşüğe)', '📈 İsimli net dağılımı: kim hangi aralıkta?', '🧪 Güvenirlik (KR-20) ve madde kalitesi özeti', '🛟 Optik form kaydırma kurtarıcısı', '🔍 Kopya şüphesi analizi (istatistiksel ipucu)', 'Sınıf bazlı kazanım değerlendirmesi, Genel Analiz PDF']),
           sec('🎓 Öğrenci Analizi', ['Öğrenci listesi, arama, sıralama; ayrıntılı karne', 'Ders bazlı net, sınıf ortalaması, ders ve genel sıra', 'Tekrar etmesi gereken kazanımlar, soru kontrol listesi', 'Karne PDF, <strong>veli özet karnesi (1 sayfa)</strong>', 'Tüm karneleri / veli özetlerini <strong>toplu PDF</strong> indirme']),
           sec('📚 Ders Analizi', ['Ders seçimi; net, medyan, standart sapma, ort. D/Y/B, başarı', 'İsimli net dağılım grafiği ve soru başarı grafiği', '★ Tam ulaşılan (%100) kazanımlar, kazanım tablosu', 'Telafi listesi: kazanımı eksik yapan öğrenciler', 'Soru bazlı detay: D/Y/B, A–E şık dağılımı, kazanım', 'Güçlük indeksi (p), ayırt edicilik (D), madde-toplam r, KR-20, çalışmayan çeldirici', 'Öğrenci × kazanım matrisi, ders PDF (yatay grafik sayfası)']),
